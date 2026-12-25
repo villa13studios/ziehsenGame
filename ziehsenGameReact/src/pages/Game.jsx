@@ -95,6 +95,16 @@ function Game() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // React Router gives the entry the app was opened on the key "default". Going
+  // back from there would leave the site, so show the landing page instead.
+  const goBack = () => {
+    if (location.key === "default") {
+      navigate("/", { replace: true });
+    } else {
+      navigate(-1);
+    }
+  };
+
   // Prefer the config passed via navigation (Landing "Play" sends the default
   // config, Config "Start Game" sends the chosen one). Fall back to storage
   // for direct URL loads.
@@ -418,7 +428,7 @@ function Game() {
         <button
           className={backButtonClass}
           aria-label="Back"
-          onClick={() => navigate(-1)}
+          onClick={goBack}
         >
           ‹
         </button>
